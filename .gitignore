@@ -1,0 +1,26 @@
+# CMake / Ninja build tree (CubeMX presets write here)
+build/
+
+# Object files and firmware images
+*.o
+*.obj
+*.d
+*.elf
+*.hex
+*.bin
+*.map
+*.list
+*.su
+
+# STM32CubeIDE
+Debug/
+Release/
+.settings/
+
+# Editor and OS
+.vscode/.browse.VC.db*
+.vscode/ipch/
+*.swp
+*~
+.DS_Store
+Thumbs.db
