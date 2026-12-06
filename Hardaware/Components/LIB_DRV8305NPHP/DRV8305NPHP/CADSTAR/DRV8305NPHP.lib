@@ -1,0 +1,17 @@
+.DRV8305NPHP :1 ;Three phase gate driver with three integrated current shunt amplifiers
+QFP50P900X900X120-49N
+*STM IC
+*NGS
+*PLB 1="EN_GATE" 2="INHA" 3="INLA" 4="INHB" 5="INLB" 6="INHC" 7="INLC" 8="NFAULT" 9="NSCS" 10="SDI" 11="SDO" 12="SCLK" 13="PWRGD" 14="GND_1" 15="AVDD" 16="SO1" 17="SO2" 18="SO3" 19="SN3" 20="SP3" 21="SN2" 22="SP2" 23="SN1" 24="SP1" 25="GLC" 26="SLC" 27="SHC" 28="GHC" 29="GHB" 30="SHB" 31="SLB" 32="GLB" 33="GLA" 34="SLA" 35="SHA" 36="GHA" 37="VCP_LSD" 38="VCPH" 39="CP2H" 40="CP2L" 41="PVDD" 42="CP1L" 43="CP1H" 44="VDRAIN" 45="GND_2" 46="DVDD" 47="WAKE" &
+48="VREG" 49="GND_3"
+*MXP 49
+*DFN DRV8305NPHP
+~!Mouser Part Number (595-DRV8305NPHP)
+~!Link Mouser Price/Stock (https://www.mouser.co.uk/ProductDetail/Texas-Instruments/DRV8305NPHP?qs=kFLL9AfgRSBx%252BbxN8KCMrQ%3D%3D)
+~!Manufacturer_Name (Texas Instruments)
+~!Manufacturer_Part_Number (DRV8305NPHP)
+~!Link Datasheet (http://www.ti.com/lit/gpn/DRV8305)
+~!Height (1.2mm)
+~!3D_Model (DRV8305NPHP)
+DRV8305NPHP
+1.1!U 2.1!U 3.1!U 4.1!U 5.1!U 6.1!U 7.1!U 8.1!U 9.1!U 10.1!U 11.1!U 12.1!U 13.1!U 14.1!U 15.1!U 16.1!U 17.1!U 18.1!U 19.1!U 20.1!U 21.1!U 22.1!U 23.1!U 24.1!U 36.1!U 35.1!U 34.1!U 33.1!U 32.1!U 31.1!U 30.1!U 29.1!U 28.1!U 27.1!U 26.1!U 25.1!U 49.1!U 48.1!U 47.1!U 46.1!U 45.1!U 44.1!U 43.1!U 42.1!U 41.1!U 40.1!U 39.1!U 38.1!U 37.1!U 

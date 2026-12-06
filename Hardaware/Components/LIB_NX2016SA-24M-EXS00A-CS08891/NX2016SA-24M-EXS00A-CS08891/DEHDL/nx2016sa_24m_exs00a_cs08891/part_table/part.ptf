@@ -1,0 +1,11 @@
+FILE_TYPE = MULTI_PHYS_TABLE;
+
+PART 'NX2016SA_24M_EXS00A_CS08891'
+CLASS = DISCRETE
+{========================================================================================}
+:"MANUFACTURER_NAME", "MANUFACTURER_PART_NUMBER"= "PART_NUMBER", "JEDEC_TYPE", "PACK_TYPE", "MOUSER_PART_NUMBER", "MOUSER_PRICE/STOCK", "DESCRIPTION", "DATASHEET", "HEIGHT";
+{========================================================================================}
+ "NDK", "NX2016SA-24M-EXS00A-CS08891" (!) = "", "NX2016SA24MEXS00ACS08891", "Other", "344-NX2016SA24S08891", "https://www.mouser.co.uk/ProductDetail/NDK/NX2016SA-24M-EXS00A-CS08891?qs=w%2Fv1CP2dgqoU%2FAdFbbSfhw%3D%3D", "Crystals CRYSTAL 24MHZ 6PF SMD", "http://www.ndk.com/images/products/catalog/c_NX2016SA_e.pdf", "0.5 mm"
+END_PART
+
+END.

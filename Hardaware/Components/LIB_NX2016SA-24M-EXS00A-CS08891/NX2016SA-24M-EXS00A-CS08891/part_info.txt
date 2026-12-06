@@ -1,0 +1,9 @@
+Manufacturer=NDK
+PartNumber=NX2016SA-24M-EXS00A-CS08891
+PartCategory=Crystal or Oscillator
+PackageCategory=Other
+PinCount=4
+Version=3.2
+Released=2018-09-30 15:37:01
+Downloaded=2026-09-17 14:58:24
+3D=Y

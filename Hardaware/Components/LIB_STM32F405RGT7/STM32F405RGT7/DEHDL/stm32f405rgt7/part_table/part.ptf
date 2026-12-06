@@ -1,0 +1,11 @@
+FILE_TYPE = MULTI_PHYS_TABLE;
+
+PART 'STM32F405RGT7'
+CLASS = IC
+{========================================================================================}
+:"MANUFACTURER_NAME", "MANUFACTURER_PART_NUMBER"= "PART_NUMBER", "JEDEC_TYPE", "PACK_TYPE", "MOUSER_PART_NUMBER", "MOUSER_PRICE/STOCK", "DESCRIPTION", "DATASHEET", "HEIGHT";
+{========================================================================================}
+ "STMicroelectronics", "STM32F405RGT7" (!) = "", "QFP50P1200X1200X160-64N", "Quad Flat Packages", "511-STM32F405RGT7", "https://www.mouser.co.uk/ProductDetail/STMicroelectronics/STM32F405RGT7?qs=DqCdCwOw4%2F6rAq3yUvY8rA%3D%3D", "Arm Cortex-M4 32b MCU+FPU, 210DMIPS, up to 1MB Flash/192+4KB RAM, USB OTG HS/FS, Ethernet, 17 TIMs, 3 ADCs, 15 comm. interfaces, and camera", "https://www.st.com/resource/en/datasheet/stm32f405zg.pdf", "1.6 mm"
+END_PART
+
+END.

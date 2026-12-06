@@ -1,0 +1,9 @@
+Manufacturer=STMicroelectronics
+PartNumber=STM32F405RGT7
+PartCategory=Integrated Circuit
+PackageCategory=Quad Flat Packages
+PinCount=64
+Version=2.1
+Released=2021-02-06 12:12:24
+Downloaded=2026-09-11 14:40:32
+3D=Y

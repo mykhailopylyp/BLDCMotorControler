@@ -1,0 +1,10 @@
+(unit MM)
+
+(package "NX2016SA24MEXS00ACS08891"
+    (type UNDEF)
+    (uver 2)
+    (mountForm default
+        (footprintRef "NX2016SA24MEXS00ACS08891")
+        (spec "default")
+    )
+)

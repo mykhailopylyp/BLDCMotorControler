@@ -1,0 +1,13 @@
+(unit MM)
+
+(package "DRV8305NPHP"
+    (type UNDEF)
+    (uver 2)
+    (cuser "SamacSys")
+    (uuser "SamacSys")
+    (utime 2018-06-06-11:10:45)
+    (mountForm default
+        (footprintRef "QFP50P900X900X120-49N")
+        (spec "System")
+    )
+)

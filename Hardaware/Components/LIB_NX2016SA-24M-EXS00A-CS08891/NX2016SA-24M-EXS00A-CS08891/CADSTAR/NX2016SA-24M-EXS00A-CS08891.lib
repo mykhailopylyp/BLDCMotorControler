@@ -1,0 +1,16 @@
+.NX2016SA-24M-EXS00A-CS08891 :1 ;Crystals CRYSTAL 24MHZ 6PF SMD
+NX2016SA24MEXS00ACS08891
+*STM Y
+*NGS
+*PLB 1="XTAL_1" 2="GND_1" 3="XTAL_2" 4="GND_2"
+*MXP 4
+*DFN NX2016SA-24M-EXS00A-CS08891
+~!Mouser Part Number (344-NX2016SA24S08891)
+~!Link Mouser Price/Stock (https://www.mouser.co.uk/ProductDetail/NDK/NX2016SA-24M-EXS00A-CS08891?qs=w%2Fv1CP2dgqoU%2FAdFbbSfhw%3D%3D)
+~!Manufacturer_Name (NDK)
+~!Manufacturer_Part_Number (NX2016SA-24M-EXS00A-CS08891)
+~!Link Datasheet (http://www.ndk.com/images/products/catalog/c_NX2016SA_e.pdf)
+~!Height (0.5mm)
+~!3D_Model (NX2016SA-24M-EXS00A-CS08891)
+NX2016SA-24M-EXS00A-CS08891
+1.1!U 2.1!U 3.1!U 4.1!U 

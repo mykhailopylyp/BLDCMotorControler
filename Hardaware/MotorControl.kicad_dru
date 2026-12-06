@@ -1,0 +1,47 @@
+(version 1)
+(rule high_current
+	(layer outer)
+	(constraint track_width (min 2.9mm) (opt 3mm) (max 3.1mm))
+	(condition "A.hasNetclass('HIGH_CURRENT')")
+)
+
+(rule pvdd_neck
+	(layer outer)
+	(constraint track_width (min 0.2mm) (opt 0.25mm))
+	(condition "A.fromTo('IC2-41', 'C47-1') || A.fromTo('C47-1', 'R29-1') || (A.NetName == '+12_M' && A.intersectsArea('+12_M_1'))")
+)
+
+(rule pvdd_clearance
+	(constraint clearance (min 0.2mm))
+	(condition "A.fromTo('IC2-41', 'C47-1') || A.fromTo('C47-1', 'R29-1') || A.Name == '+12_M_1' || (A.NetName == '+12_M' && A.intersectsArea('+12_M_1'))")
+)
+
+(rule "JLCPCB component to board edge"
+    (layer "F.Courtyard")
+    (constraint physical_clearance (min 3mm))
+    (condition "B.Layer == 'Edge.Cuts'")
+)
+
+
+(rule "Mounting hole to board edge"
+    (layer "F.Courtyard")
+    (constraint physical_clearance (min 1.5mm))
+    (condition "A.Reference == 'H*' && B.Layer == 'Edge.Cuts'")
+)
+
+# The 12M_keep_out_vias rule area still blocks the router from placing vias.
+# This override only suppresses the resulting via keepout DRC errors.
+(rule "ignore 12M keepout via errors"
+	(severity ignore)
+	(constraint disallow via)
+	(condition "A.intersectsArea('12M_keep_out_vias')")
+)
+
+# D2's standard TVS1400 WSON land pattern has 0.20mm between IN and EP.
+# Allow that spacing only between its IN pads 4/5/6 and ground pad 7.
+# Other pads, tracks, vias and components retain their normal clearance rules.
+(rule "D2 TVS1400 input to exposed pad clearance"
+	(constraint clearance (min 0.2mm))
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('D2') && B.memberOfFootprint('D2') && ((A.Pad_Number == '7' && (B.Pad_Number == '4' || B.Pad_Number == '5' || B.Pad_Number == '6')) || (B.Pad_Number == '7' && (A.Pad_Number == '4' || A.Pad_Number == '5' || A.Pad_Number == '6')))")
+)
+

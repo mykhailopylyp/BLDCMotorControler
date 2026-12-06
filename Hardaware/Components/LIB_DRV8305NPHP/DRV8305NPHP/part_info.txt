@@ -1,0 +1,9 @@
+Manufacturer=Texas Instruments
+PartNumber=DRV8305NPHP
+PartCategory=Integrated Circuit
+PackageCategory=Quad Flat Packages
+PinCount=49
+Version=1.1
+Released=2020-09-14 10:26:31
+Downloaded=2026-09-18 10:51:08
+3D=Y

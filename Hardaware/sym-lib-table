@@ -1,0 +1,9 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "STM32F405RGT7") (type "KiCad") (uri "${KIPRJMOD}/Components/LIB_STM32F405RGT7/STM32F405RGT7/KiCad/STM32F405RGT7.kicad_sym") (options "") (descr ""))
+	(lib (name "NX2016SA-24M-EXS00A-CS08891") (type "KiCad") (uri "${KIPRJMOD}/Components/LIB_NX2016SA-24M-EXS00A-CS08891/NX2016SA-24M-EXS00A-CS08891/KiCad/NX2016SA-24M-EXS00A-CS08891.kicad_sym") (options "") (descr ""))
+	(lib (name "NX3215SA-32_768K-STD-MUS-2") (type "KiCad") (uri "${KIPRJMOD}/Components/LIB_NX3215SA-32.768K-STD-MUS-2/NX3215SA-32.768K-STD-MUS-2/KiCad/NX3215SA-32_768K-STD-MUS-2.kicad_sym") (options "") (descr ""))
+	(lib (name "DRV8305NPHP") (type "KiCad") (uri "${KIPRJMOD}/Components/LIB_DRV8305NPHP/DRV8305NPHP/KiCad/DRV8305NPHP.kicad_sym") (options "") (descr ""))
+
+  (lib (name "lcsc_imported")(type "KiCad")(uri "${KIPRJMOD}/libs/lcsc/symbols/lcsc_imported.kicad_sym")(options "")(descr "LCSC imported components"))
+)

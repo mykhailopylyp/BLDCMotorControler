@@ -1,0 +1,7 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "lcsc_footprints") (type "KiCad") (uri "${KIPRJMOD}/libs/lcsc/footprints.pretty") (options "") (descr "LCSC imported footprints"))
+	(lib (name "LIB_STM32F405RGT7") (type "KiCad") (uri "${KIPRJMOD}/Components/LIB_STM32F405RGT7/STM32F405RGT7/KiCad") (options "") (descr ""))
+	(lib (name "LIB_DRV8305NPHP") (type "KiCad") (uri "${KIPRJMOD}/Components/LIB_DRV8305NPHP/DRV8305NPHP/KiCad") (options "") (descr ""))
+	(lib (name "LIB_NX2016SA-24M-EXS00A-CS08891") (type "KiCad") (uri "${KIPRJMOD}/Components/LIB_NX2016SA-24M-EXS00A-CS08891/NX2016SA-24M-EXS00A-CS08891/KiCad") (options "") (descr ""))
+)

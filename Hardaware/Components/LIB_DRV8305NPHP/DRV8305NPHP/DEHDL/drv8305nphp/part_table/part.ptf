@@ -1,0 +1,11 @@
+FILE_TYPE = MULTI_PHYS_TABLE;
+
+PART 'DRV8305NPHP'
+CLASS = IC
+{========================================================================================}
+:"MANUFACTURER_NAME", "MANUFACTURER_PART_NUMBER"= "PART_NUMBER", "JEDEC_TYPE", "PACK_TYPE", "MOUSER_PART_NUMBER", "MOUSER_PRICE/STOCK", "DESCRIPTION", "DATASHEET", "HEIGHT";
+{========================================================================================}
+ "Texas Instruments", "DRV8305NPHP" (!) = "", "QFP50P900X900X120-49N", "Quad Flat Packages", "595-DRV8305NPHP", "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/DRV8305NPHP?qs=kFLL9AfgRSBx%252BbxN8KCMrQ%3D%3D", "Three phase gate driver with three integrated current shunt amplifiers", "http://www.ti.com/lit/gpn/DRV8305", "1.2 mm"
+END_PART
+
+END.

@@ -1,0 +1,13 @@
+(unit MM)
+
+(package "NX2016SA-24M-EXS00A-CS08891"
+    (type UNDEF)
+    (uver 2)
+    (cuser "SamacSys")
+    (uuser "SamacSys")
+    (utime 2021-03-12-08:47:24)
+    (mountForm default
+        (footprintRef "NX2016SA24MEXS00ACS08891")
+        (spec "System")
+    )
+)
