@@ -1,0 +1,12 @@
+{
+  "version": 4,
+  "configurations": [
+    {
+      "name": "STM32 Debug",
+      "compileCommands": "${workspaceFolder}/Software/build/Debug/compile_commands.json",
+      "compilerPath": "/usr/lib/ccache/arm-none-eabi-gcc",
+      "cStandard": "gnu11",
+      "intelliSenseMode": "gcc-arm"
+    }
+  ]
+}

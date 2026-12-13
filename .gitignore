@@ -1,0 +1,3 @@
+# Editor databases next to workspace tasks (root or Software/)
+**/.vscode/.browse.VC.db*
+**/.vscode/ipch/

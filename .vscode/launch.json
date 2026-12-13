@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Firmware: Debug (OpenOCD)",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/Software/build/Debug/BrushlessMotorControl.elf",
+      "request": "launch",
+      "type": "cortex-debug",
+      "servertype": "openocd",
+      "device": "STM32F405RG",
+      "interface": "swd",
+      "runToEntryPoint": "main",
+      "preLaunchTask": "Firmware: Build",
+      "gdbPath": "/opt/gcc-arm-none-eabi-10-2020-q4-major/bin/arm-none-eabi-gdb",
+      "svdFile": "/opt/st/stm32cubeclt_1.18.0/STMicroelectronics_CMSIS_SVD/STM32F405.svd",
+      "configFiles": [
+        "interface/stlink.cfg",
+        "target/stm32f4x.cfg"
+      ]
+    },
+    {
+      "name": "Firmware: Debug (ST-LINK)",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/Software/build/Debug/BrushlessMotorControl.elf",
+      "request": "launch",
+      "type": "cortex-debug",
+      "servertype": "stlink",
+      "device": "STM32F405RG",
+      "interface": "swd",
+      "runToEntryPoint": "main",
+      "preLaunchTask": "Firmware: Build",
+      "gdbPath": "/opt/gcc-arm-none-eabi-10-2020-q4-major/bin/arm-none-eabi-gdb",
+      "serverpath": "/opt/st/stm32cubeclt_1.18.0/STLink-gdb-server/bin/ST-LINK_gdbserver",
+      "stm32cubeprogrammer": "/opt/st/stm32cubeclt_1.18.0/STM32CubeProgrammer/bin",
+      "svdFile": "/opt/st/stm32cubeclt_1.18.0/STMicroelectronics_CMSIS_SVD/STM32F405.svd"
+    }
+  ]
+}

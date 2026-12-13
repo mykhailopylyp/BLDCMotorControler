@@ -9,6 +9,9 @@
         "--preset",
         "Debug"
       ],
+      "options": {
+        "cwd": "${workspaceFolder}/Software"
+      },
       "problemMatcher": []
     },
     {
@@ -20,6 +23,9 @@
         "--preset",
         "Debug"
       ],
+      "options": {
+        "cwd": "${workspaceFolder}/Software"
+      },
       "dependsOn": "Firmware: Configure",
       "dependsOrder": "sequence",
       "problemMatcher": "$gcc",
@@ -36,7 +42,7 @@
         "-c",
         "port=SWD",
         "-w",
-        "${workspaceFolder}/build/Debug/BrushlessMotorControl.elf",
+        "${workspaceFolder}/Software/build/Debug/BrushlessMotorControl.elf",
         "-v",
         "-rst"
       ],
