@@ -23,6 +23,7 @@
 /* USER CODE BEGIN Includes */
 #include "stdio.h"
 #include "string.h"
+#include "drv8305.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -163,7 +164,8 @@ int main(void)
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
 
-   receive_uart3();
+  receive_uart3();
+  drv_init(&hspi2);
 
   while (1)
   {
@@ -405,7 +407,7 @@ static void MX_SPI2_Init(void)
   hspi2.Init.DataSize = SPI_DATASIZE_16BIT;
   hspi2.Init.CLKPolarity = SPI_POLARITY_LOW;
   hspi2.Init.CLKPhase = SPI_PHASE_2EDGE;
-  hspi2.Init.NSS = SPI_NSS_SOFT;
+  hspi2.Init.NSS = SPI_NSS_HARD_INPUT;
   hspi2.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_8;
   hspi2.Init.FirstBit = SPI_FIRSTBIT_MSB;
   hspi2.Init.TIMode = SPI_TIMODE_DISABLE;
@@ -613,8 +615,14 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : PC8 PC9 */
-  GPIO_InitStruct.Pin = GPIO_PIN_8|GPIO_PIN_9;
+  /*Configure GPIO pin : PC8 */
+  GPIO_InitStruct.Pin = GPIO_PIN_8;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : PC9 */
+  GPIO_InitStruct.Pin = GPIO_PIN_9;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
@@ -664,7 +672,7 @@ void set_low_side_mosfet(uint8_t ind, GPIO_PinState pin_state)
 
 void stop_motor()
 {
-  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_7, GPIO_PIN_RESET);
+  drv_deinit();
   if (HAL_TIM_PWM_Stop(&htim1, TIM_CHANNEL_1) != HAL_OK)
   {
     Error_Handler();
@@ -735,8 +743,11 @@ uint8_t getHallState()
   return (pinState >> 5) & 7;
 }
 
-void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
-  UNUSED(GPIO_Pin);
+void hall_on_gpio_event(uint16_t GPIO_Pin)
+{
+  if (GPIO_Pin != GPIO_PIN_5 && GPIO_Pin != GPIO_PIN_6 && GPIO_Pin != GPIO_PIN_7)
+    return;
+
   uint8_t state = getHallState();
   if (state != prev_state) {
     // uint8_t a = state & 1;
@@ -752,6 +763,11 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
     
     prev_state = state;
   }
+}
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
+  drv_on_gpio_even(GPIO_Pin);
+  hall_on_gpio_event(GPIO_Pin);
 }
 
 void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
@@ -806,7 +822,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
       uint8_t state = (GPIOB->IDR >> 5) & 7;
       int prev_ind = get_prev_state_ind(state);
       prev_state = comm_table[prev_ind].hall_value;
-      HAL_GPIO_WritePin(GPIOC, GPIO_PIN_7, GPIO_PIN_SET);
+      drv_init(&hspi2);
       commute(state);
       motor_stoped = 0;
       return;
