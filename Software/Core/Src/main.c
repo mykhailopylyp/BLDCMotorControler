@@ -25,7 +25,7 @@
 #include "string.h"
 #include "drv8305.h"
 #include "ntc10kf3950.h"
-
+#include "comm_service.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -111,7 +111,7 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart);
 uint8_t getHallState();
 int get_state_index(uint8_t state);
 void commute(uint8_t state);
-
+void on_cmd(enum COMMAND cmd);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -181,13 +181,16 @@ int main(void)
     Error_Handler();
   }
 
+  comm_init(&huart5, on_cmd);
+  //e104_init(&huart5, receive_blu);
+
   while (1)
   {
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
     // Fix dead position of a rotor
-    HAL_Delay(10);
+    HAL_Delay(100);
     if (!motor_stoped && cnt_comms == prev_cnt_comms)
     {
       cnt++;
@@ -713,6 +716,7 @@ static void MX_GPIO_Init(void)
 
 /* USER CODE BEGIN 4 */
 
+
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 {
     uint16_t adcValue = HAL_ADC_GetValue(hadc);
@@ -841,12 +845,40 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
   hall_on_gpio_event(GPIO_Pin);
 }
 
-void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
+void start_motor() {
+  if (HAL_UART_Transmit_IT(&huart3, rec_msg, sizeof(rec_msg)) != HAL_OK) {
+    Error_Handler();
+  }
+
+  if (!motor_stoped) {
+    // if (HAL_UART_Transmit_IT(&huart3, motor_started_msg,
+    // sizeof(motor_started_msg)) != HAL_OK)
+    // {
+    //   Error_Handler();
+    // }
+
+    return;
+  }
+
+  cnt_comms = 0;
+  uint8_t state = (GPIOB->IDR >> 5) & 7;
+  int prev_ind = get_prev_state_ind(state);
+  prev_state = comm_table[prev_ind].hall_value;
+  drv_init(&hspi2);
+  commute(state);
+  motor_stoped = 0;
+}
+
+void on_cmd(enum COMMAND cmd)
 {
-  /* Prevent unused argument(s) compilation warning */
-  if (huart == &huart3)
+  if (cmd == COMMAND_START)
   {
-    // Transmition completed
+    start_motor();
+  }
+
+  if (cmd == COMMAND_STOP)
+  {
+    stop_motor();
   }
 }
 
@@ -856,76 +888,6 @@ void receive_uart3()
   {
     Error_Handler();
   }
-}
-
-void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
-{
-  if (huart == &huart3)
-  {
-    if (buffer[ptr] != '\r')
-    {
-      ptr++;
-      receive_uart3();
-      return;
-    }
-
-    buffer[ptr] = '\0';
-    if (strcmp((char *)buffer, "start") == 0)
-    {
-      if (HAL_UART_Transmit_IT(&huart3, rec_msg, sizeof(rec_msg)) != HAL_OK)
-      {
-        Error_Handler();
-      }
-
-      ptr = 0;
-      receive_uart3();
-      if (!motor_stoped)
-      {
-        // if (HAL_UART_Transmit_IT(&huart3, motor_started_msg, sizeof(motor_started_msg)) != HAL_OK)
-        // {
-        //   Error_Handler();
-        // }
-
-        return;
-      }
-
-      cnt_comms = 0;
-      uint8_t state = (GPIOB->IDR >> 5) & 7;
-      int prev_ind = get_prev_state_ind(state);
-      prev_state = comm_table[prev_ind].hall_value;
-      drv_init(&hspi2);
-      commute(state);
-      motor_stoped = 0;
-      return;
-    }
-
-    if (strcmp((char *)buffer, "stop") == 0)
-    {
-      if (HAL_UART_Transmit_IT(&huart3, rec_msg, sizeof(rec_msg)) != HAL_OK)
-      {
-        Error_Handler();
-      }
-
-      ptr = 0;
-      receive_uart3();
-      stop_motor();
-      return;
-    }
-
-    if (HAL_UART_Transmit_IT(&huart3, unknown_msg, sizeof(unknown_msg)) != HAL_OK)
-    {
-      Error_Handler();
-    }
-
-    ptr = 0;
-    receive_uart3();
-  }
-}
-
-void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
-{
-  UNUSED(huart);
-  //Error_Handler();
 }
 
 /* USER CODE END 4 */
